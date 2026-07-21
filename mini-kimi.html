@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumino — Minimal Design, Maximum Impact</title>
+  <meta name="description" content="A refined, light-themed landing page built with care." />
+
+  <!-- Preconnect + Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #e7e5e4;
+      --subtle: #f4f1ea;
+      --accent: #111827;
+      --accent-contrast: #ffffff;
+      --ff: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --radius: 1.25rem;
+      --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04);
+      --shadow-md: 0 12px 40px rgba(17, 24, 39, 0.06);
+      --shadow-lg: 0 24px 80px rgba(17, 24, 39, 0.08);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --duration: 0.9s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--ff);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Respect reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: min(1200px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    section {
+      padding: 7rem 0;
+    }
+
+    /* Navigation */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1.25rem 0;
+      transition: background var(--duration) var(--ease-out-expo),
+                  box-shadow var(--duration) var(--ease-out-expo),
+                  padding var(--duration) var(--ease-out-expo);
+    }
+
+    .nav.scrolled {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-sm);
+      padding: 0.85rem 0;
+    }
+
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo__dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+
+    .nav__links {
+      display: flex;
+      gap: 2.25rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav__links a {
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .nav__links a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--ink);
+      transition: width 0.35s var(--ease-out-expo);
+    }
+
+    .nav__links a:hover {
+      color: var(--ink);
+    }
+
+    .nav__links a:hover::after {
+      width: 100%;
+    }
+
+    .nav__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease;
+    }
+
+    .nav__cta:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 10rem;
+      padding-bottom: 6rem;
+      overflow: hidden;
+    }
+
+    .hero__orb {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 52rem;
+      height: 52rem;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(244, 241, 234, 0.95) 0%, rgba(250, 250, 249, 0) 65%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+      animation: orb-pulse 8s ease-in-out infinite;
+    }
+
+    @keyframes orb-pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
+      50% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.75; }
+    }
+
+    .hero__label {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.6);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.8s var(--ease-out-expo) 0.1s,
+                  transform 0.8s var(--ease-out-expo) 0.1s;
+    }
+
+    body.loaded .hero__label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero__title {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      line-height: 1.05;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      max-width: 900px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .hero__title .word {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+
+    .hero__title .word__inner {
+      display: inline-block;
+      transform: translateY(110%);
+      transition: transform calc(var(--duration) + 0.1s) var(--ease-out-expo);
+      transition-delay: calc(var(--i) * 60ms);
+    }
+
+    body.loaded .hero__title .word__inner {
+      transform: translateY(0);
+    }
+
+    .hero__subtitle {
+      font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 2.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.9s var(--ease-out-expo) 0.55s,
+                  transform 0.9s var(--ease-out-expo) 0.55s;
+    }
+
+    body.loaded .hero__subtitle {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero__actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.9s var(--ease-out-expo) 0.75s,
+                  transform 0.9s var(--ease-out-expo) 0.75s;
+    }
+
+    body.loaded .hero__actions {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.95rem 1.75rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: transform 0.25s var(--ease-out-expo),
+                  background 0.25s ease,
+                  color 0.25s ease,
+                  box-shadow 0.25s ease;
+    }
+
+    .btn svg {
+      transition: transform 0.25s var(--ease-out-expo);
+    }
+
+    .btn:hover svg {
+      transform: translateX(4px);
+    }
+
+    .btn--primary {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn--primary:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .btn--ghost:hover {
+      background: var(--surface);
+      border-color: var(--ink);
+    }
+
+    /* Scroll-revealed elements */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity var(--duration) var(--ease-out-expo),
+                  transform var(--duration) var(--ease-out-expo);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section__header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 4rem;
+    }
+
+    .section__eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .section__title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .section__lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* Features */
+    .features__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .feature {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: transform 0.35s var(--ease-out-expo),
+                  box-shadow 0.35s var(--ease-out-expo),
+                  border-color 0.35s ease;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .feature.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .feature:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--ink);
+    }
+
+    .feature__icon {
+      width: 3rem;
+      height: 3rem;
+      display: grid;
+      place-items: center;
+      border-radius: 0.75rem;
+      background: var(--subtle);
+      margin-bottom: 1.25rem;
+      color: var(--ink);
+    }
+
+    .feature__title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .feature__text {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Showcase */
+    .showcase {
+      padding: 0;
+    }
+
+    .showcase__card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: calc(var(--radius) * 1.5);
+      overflow: hidden;
+      min-height: 420px;
+      display: flex;
+      align-items: flex-end;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .showcase__bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #ffffff 0%, #f4f1ea 100%);
+      z-index: 0;
+    }
+
+    .showcase__pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.4;
+      background-image: radial-gradient(var(--line) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+    }
+
+    .showcase__content {
+      position: relative;
+      z-index: 1;
+      max-width: 500px;
+    }
+
+    /* Testimonial */
+    .testimonial {
+      text-align: center;
+    }
+
+    .testimonial__quote {
+      font-size: clamp(1.5rem, 3vw, 2.4rem);
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+    }
+
+    .testimonial__author {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .testimonial__avatar {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      background: var(--subtle);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .testimonial__name {
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .testimonial__role {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Pricing */
+    .pricing__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .plan {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease;
+    }
+
+    .plan:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .plan--featured {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--accent-contrast);
+    }
+
+    .plan--featured .plan__desc,
+    .plan--featured .plan__feature {
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .plan__name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    .plan__price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .plan__price span {
+      font-size: 1rem;
+      font-weight: 500;
+      opacity: 0.6;
+      margin-left: 0.25rem;
+    }
+
+    .plan__desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .plan__features {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: auto;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .plan--featured .plan__features {
+      border-top-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .plan__feature {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* FAQ */
+    .faq__list {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .faq__item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq__question {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-align: left;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .faq__icon {
+      width: 1.5rem;
+      height: 1.5rem;
+      position: relative;
+      flex-shrink: 0;
+      transition: transform 0.35s var(--ease-out-expo);
+    }
+
+    .faq__icon::before,
+    .faq__icon::after {
+      content: "";
+      position: absolute;
+      background: var(--ink);
+      transition: transform 0.25s ease;
+    }
+
+    .faq__icon::before {
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      transform: translateY(-50%);
+    }
+
+    .faq__icon::after {
+      top: 0;
+      left: 50%;
+      width: 2px;
+      height: 100%;
+      transform: translateX(-50%);
+    }
+
+    .faq__item.is-open .faq__icon {
+      transform: rotate(45deg);
+    }
+
+    .faq__answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s var(--ease-out-expo), padding 0.35s ease;
+    }
+
+    .faq__answer-inner {
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+
+    /* CTA Band */
+    .cta-band {
+      background: var(--subtle);
+      border-radius: calc(var(--radius) * 2);
+      padding: 4rem 2rem;
+      text-align: center;
+      margin: 3rem auto 0;
+      max-width: 1100px;
+    }
+
+    .cta-band__title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 1rem;
+    }
+
+    .cta-band__text {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 2rem;
+      font-size: 1.05rem;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 4rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer__copy {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer__links {
+      display: flex;
+      gap: 1.75rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .footer__links a:hover {
+      color: var(--ink);
+    }
+
+    /* Mobile nav */
+    .nav__toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    @media (max-width: 820px) {
+      .nav__links,
+      .nav__cta {
+        display: none;
+      }
+      .nav__toggle {
+        display: block;
+      }
+      .features__grid,
+      .pricing__grid {
+        grid-template-columns: 1fr;
+      }
+      .showcase__card {
+        min-height: 320px;
+      }
+    }
+
+    /* Utility */
+    .u-transition-delay-1 { transition-delay: 0.1s; }
+    .u-transition-delay-2 { transition-delay: 0.2s; }
+    .u-transition-delay-3 { transition-delay: 0.3s; }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#" class="logo">
+        <span class="logo__dot"></span>
+        Lumino
+      </a>
+      <ul class="nav__links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#showcase">Showcase</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="#cta" class="nav__cta">Get early access</a>
+      <button class="nav__toggle" aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero__orb" aria-hidden="true"></div>
+    <div class="container">
+      <span class="hero__label">A calmer way to grow</span>
+      <h1 class="hero__title" id="heroTitle">Minimal design for maximum impact.</h1>
+      <p class="hero__subtitle">
+        We craft airy, conversion-focused landing experiences that let your product breathe and your message shine.
+      </p>
+      <div class="hero__actions">
+        <a href="#cta" class="btn btn--primary">
+          Start free trial
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+        <a href="#showcase" class="btn btn--ghost">View work</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="container">
+      <div class="section__header reveal">
+        <p class="section__eyebrow">Why Lumino</p>
+        <h2 class="section__title">Everything you need, nothing you don't.</h2>
+        <p class="section__lead">A focused toolkit engineered for clarity, speed, and conversion.</p>
+      </div>
+      <div class="features__grid">
+        <article class="feature reveal" data-reveal-delay="0">
+          <div class="feature__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+              <path d="M2 2l7.586 7.586"></path>
+              <circle cx="11" cy="11" r="2"></circle>
+            </svg>
+          </div>
+          <h3 class="feature__title">Pixel-perfect systems</h3>
+          <p class="feature__text">Every component follows a strict 8pt grid and shared tokens, so your pages stay consistent at every breakpoint.</p>
+        </article>
+
+        <article class="feature reveal" data-reveal-delay="100">
+          <div class="feature__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <h3 class="feature__title">Blazing performance</h3>
+          <p class="feature__text">Zero bloat, native CSS animations, and a single HTML file mean sub-second loads and smooth interactions.</p>
+        </article>
+
+        <article class="feature reveal" data-reveal-delay="200">
+          <div class="feature__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <h3 class="feature__title">Accessible by default</h3>
+          <p class="feature__text">Semantic markup, focus states, reduced-motion support, and strong contrast ratios are built in from day one.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase -->
+  <section class="showcase" id="showcase">
+    <div class="container">
+      <div class="showcase__card reveal">
+        <div class="showcase__bg" aria-hidden="true"></div>
+        <div class="showcase__pattern" aria-hidden="true"></div>
+        <div class="showcase__content">
+          <p class="section__eyebrow" style="margin-bottom: 0.75rem;">Built for focus</p>
+          <h2 class="section__title" style="margin-bottom: 1rem;">A surface that gets out of the way.</h2>
+          <p class="section__lead" style="margin-bottom: 1.75rem;">
+            Our pages use generous whitespace, soft shadows, and restrained color so visitors instinctively understand what matters.
+          </p>
+          <a href="#cta" class="btn btn--primary">
+            See it in action
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonial -->
+  <section class="testimonial">
+    <div class="container">
+      <blockquote>
+        <p class="testimonial__quote reveal">
+          “Lumino transformed our launch. The page felt alive, loaded instantly, and converted 40% better than our old design.”
+        </p>
+      </blockquote>
+      <div class="testimonial__author reveal" style="transition-delay: 0.15s;">
+        <div class="testimonial__avatar">EK</div>
+        <div>
+          <div class="testimonial__name">Elena Kowalski</div>
+          <div class="testimonial__role">Head of Growth, Forma</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section__header reveal">
+        <p class="section__eyebrow">Pricing</p>
+        <h2 class="section__title">Simple plans, no surprises.</h2>
+        <p class="section__lead">Start free. Scale only when you're ready.</p>
+      </div>
+      <div class="pricing__grid">
+        <article class="plan reveal">
+          <span class="plan__name">Starter</span>
+          <div class="plan__price">$0<span>/mo</span></div>
+          <p class="plan__desc">For side projects and personal experiments.</p>
+          <ul class="plan__features">
+            <li class="plan__feature">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              1 landing page
+            </li>
+            <li class="plan__feature">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Basic analytics
+            </li>
+            <li class="plan__feature">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Community support
+            </li>
+          </ul>
+        </article>
+
+        <article class="plan plan--featured reveal" data-reveal-delay="120">
+          <span class="plan__name">Professional</span>
+          <div class="plan__price">$29<span>/mo</span></div>
+          <p class="plan__desc">For teams that want a premium presence.</p>
+          <ul class="plan__features">
+            <li class="plan__feature">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Unlimited pages
+            </li>
+            <li class="plan__feature">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Conversion analytics
+            </li>
+            <li class="plan__feature">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Priority support
+            </li>
+          </ul>
+        </article>
+
+        <article class="plan reveal" data-reveal-delay="240">
+          <span class="plan__name">Studio</span>
+          <div class="plan__price">$99<span>/mo</span></div>
+          <p class="plan__desc">For agencies and high-traffic brands.</p>
+          <ul class="plan__features">
+            <li class="plan__feature">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              White-label exports
+            </li>
+            <li class="plan__feature">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Dedicated success manager
+            </li>
+            <li class="plan__feature">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              SLA guarantee
+            </li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section__header reveal">
+        <p class="section__eyebrow">FAQ</p>
+        <h2 class="section__title">Questions? Answered.</h2>
+      </div>
+      <div class="faq__list">
+        <div class="faq__item reveal">
+          <button class="faq__question">
+            What makes Lumino different?
+            <span class="faq__icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq__answer">
+            <div class="faq__answer-inner">
+              Lumino ships as a single, dependency-light file. We prioritize performance, accessibility, and restraint over visual noise, so your brand remains the hero.
+            </div>
+          </div>
+        </div>
+        <div class="faq__item reveal" data-reveal-delay="80">
+          <button class="faq__question">
+            Can I customize colors and fonts?
+            <span class="faq__icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq__answer">
+            <div class="faq__answer-inner">
+              Yes. The entire system is driven by CSS variables. Swap the palette or typeface in minutes without touching layout logic.
+            </div>
+          </div>
+        </div>
+        <div class="faq__item reveal" data-reveal-delay="160">
+          <button class="faq__question">
+            Is this mobile-friendly?
+            <span class="faq__icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq__answer">
+            <div class="faq__answer-inner">
+              Absolutely. Every section is fully responsive, and the navigation adapts gracefully to smaller screens.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="container">
+      <div class="cta-band reveal">
+        <h2 class="cta-band__title">Ready for a lighter landing page?</h2>
+        <p class="cta-band__text">
+          Join hundreds of teams already using Lumino to launch faster, cleaner, and more confidently.
+        </p>
+        <a href="#" class="btn btn--primary">
+          Start free trial
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">© 2026 Lumino. All rights reserved.</p>
+      <div class="footer__links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Split hero headline into animated words
+      const heroTitle = document.getElementById('heroTitle');
+      if (heroTitle) {
+        const text = heroTitle.textContent.trim();
+        const words = text.split(/\s+/).filter(Boolean);
+        heroTitle.innerHTML = words
+          .map((word, i) => {
+            return `<span class="word" style="--i:${i};">
+                      <span class="word__inner">${word}</span>
+                    </span>`;
+          })
+          .join(' ');
+      }
+
+      // 2. Trigger load animations
+      window.addEventListener('DOMContentLoaded', () => {
+        document.body.classList.add('loaded');
+      });
+
+      // 3. Navbar glass effect on scroll
+      const nav = document.getElementById('nav');
+      let lastScroll = 0;
+      window.addEventListener('scroll', () => {
+        const curr = window.scrollY;
+        if (curr > 20) nav.classList.add('scrolled');
+        else nav.classList.remove('scrolled');
+        lastScroll = curr;
+      }, { passive: true });
+
+      // 4. Scroll reveal via IntersectionObserver
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const delay = entry.target.dataset.revealDelay || 0;
+            entry.target.style.transitionDelay = delay + 'ms';
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px',
+      });
+
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      // 5. FAQ accordion
+      document.querySelectorAll('.faq__item').forEach((item) => {
+        const question = item.querySelector('.faq__question');
+        const answer = item.querySelector('.faq__answer');
+        if (!question || !answer) return;
+
+        question.addEventListener('click', () => {
+          const isOpen = item.classList.contains('is-open');
+          // Close all siblings
+          item.parentElement.querySelectorAll('.faq__item').forEach((sibling) => {
+            if (sibling !== item && sibling.classList.contains('is-open')) {
+              sibling.classList.remove('is-open');
+              sibling.querySelector('.faq__answer').style.maxHeight = '0px';
+            }
+          });
+
+          if (isOpen) {
+            item.classList.remove('is-open');
+            answer.style.maxHeight = '0px';
+          } else {
+            item.classList.add('is-open');
+            answer.style.maxHeight = answer.scrollHeight + 'px';
+          }
+        });
+      });
+
+      // 6. Subtle parallax on hero orb tied to mouse
+      const orb = document.querySelector('.hero__orb');
+      if (orb && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let rafId = null;
+        let mx = 0;
+        let my = 0;
+        document.addEventListener('mousemove', (e) => {
+          mx = (e.clientX / window.innerWidth - 0.5) * 2;
+          my = (e.clientY / window.innerHeight - 0.5) * 2;
+          if (rafId) return;
+          rafId = requestAnimationFrame(() => {
+            orb.style.transform = `translate(calc(-50% + ${mx * -18}px), calc(-50% + ${my * -18}px)) scale(1)`;
+            rafId = null;
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
